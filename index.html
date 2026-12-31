@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170e1b">
+  <meta name="description" content="A little New Year love letter for the person who makes every year brighter.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>For my forever — 2027</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #170e1b;
+      --night-soft: #211321;
+      --cream: #fff3df;
+      --muted: #c9b9be;
+      --gold: #f2c77c;
+      --rose: #ee9eaa;
+      --line: rgba(255, 243, 223, .16);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--gold); color: var(--night); }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+    .topbar {
+      position: absolute;
+      z-index: 8;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px clamp(22px, 6vw, 88px);
+      color: rgba(255, 243, 223, .82);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { color: var(--gold); font-size: 18px; }
+    .top-note { color: var(--gold); }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(900px, 100svh);
+      min-height: max(750px, 100svh);
+      overflow: hidden;
+      place-items: center;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 77%, rgba(128, 52, 83, .4), transparent 49%),
+        radial-gradient(ellipse at 50% 110%, rgba(245, 180, 118, .17), transparent 43%),
+        linear-gradient(180deg, #170e1b 0%, #211321 64%, #281622 100%);
+    }
+    #fireworks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: .86;
+    }
+    .hero-glow {
+      position: absolute;
+      z-index: -1;
+      width: min(75vw, 850px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(242, 199, 124, .11);
+      border-radius: 50%;
+      box-shadow: 0 0 100px rgba(238, 158, 170, .1), inset 0 0 100px rgba(242, 199, 124, .04);
+    }
+    .hero-glow::before, .hero-glow::after {
+      position: absolute;
+      content: "";
+      inset: 9%;
+      border: 1px solid rgba(242, 199, 124, .08);
+      border-radius: 50%;
+    }
+    .hero-glow::after { inset: 19%; }
+    .hero-content {
+      width: min(900px, 90%);
+      padding: 130px 0 90px;
+      text-align: center;
+      animation: rise-in 1.2s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+      opacity: .65;
+    }
+    h1 {
+      margin: 30px 0 22px;
+      font-family: var(--serif);
+      font-size: clamp(68px, 12.6vw, 158px);
+      font-weight: 400;
+      letter-spacing: -.075em;
+      line-height: .83;
+    }
+    h1 span { display: block; }
+    h1 .second-line {
+      margin-top: 20px;
+      color: var(--gold);
+      font-style: italic;
+      letter-spacing: -.065em;
+    }
+    .hero-copy {
+      max-width: 470px;
+      margin: 32px auto 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 38px;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border: 1px solid rgba(242, 199, 124, .7);
+      border-radius: 2px;
+      background: var(--gold);
+      color: #28151b;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #ffdda0; }
+    .button-outline { background: transparent; color: var(--cream); }
+    .button-outline:hover { background: rgba(242, 199, 124, .12); color: var(--gold); }
+    .hero-year {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      color: rgba(255, 243, 223, .5);
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: .3em;
+      transform: translateX(-50%);
+    }
+    .scroll-cue {
+      position: absolute;
+      right: clamp(22px, 6vw, 88px);
+      bottom: 25px;
+      color: rgba(255, 243, 223, .58);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .section { padding: clamp(90px, 13vw, 170px) 7vw; }
+    .section-inner { width: min(1120px, 100%); margin: 0 auto; }
+    .section-heading {
+      max-width: 700px;
+      margin: 0 auto 65px;
+      text-align: center;
+    }
+    .section-heading .eyebrow { margin-bottom: 20px; }
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(44px, 7vw, 82px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    .section-heading p {
+      max-width: 500px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .countdown-section {
+      position: relative;
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      background: linear-gradient(110deg, #211321, #281622 50%, #211321);
+    }
+    .countdown-section::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(85vw, 750px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(242, 199, 124, .08);
+      border-radius: 50%;
+      content: "";
+      transform: translate(-50%, -50%);
+    }
+    .countdown-section .section-inner { position: relative; }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: min(760px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .time-unit { padding: 10px clamp(5px, 3vw, 30px); border-right: 1px solid var(--line); }
+    .time-unit:last-child { border: 0; }
+    .time-value {
+      display: block;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: clamp(48px, 8vw, 86px);
+      letter-spacing: -.06em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-label { display: block; margin-top: 13px; color: var(--muted); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .countdown-note { margin: 32px 0 0; color: var(--muted); font-family: var(--serif); font-size: 16px; text-align: center; }
+
+    .moments { background: #f3e8d8; color: #291a20; }
+    .moments .eyebrow { color: #9c6846; }
+    .moments .section-heading p { color: #76666a; }
+    .moment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .moment-card {
+      position: relative;
+      min-height: 350px;
+      overflow: hidden;
+      padding: 32px;
+      border: 1px solid rgba(64, 39, 43, .14);
+      background: #edddcb;
+      transition: transform .35s;
+    }
+    .moment-card:hover { transform: translateY(-6px); }
+    .moment-card:nth-child(2) { background: #ead9d1; }
+    .moment-card:nth-child(3) { background: #e6dfc9; }
+    .moment-number { color: #9c6846; font-family: var(--serif); font-size: 14px; font-style: italic; }
+    .moment-card h3 {
+      position: relative;
+      z-index: 1;
+      max-width: 240px;
+      margin: 42px 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(27px, 3vw, 37px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.07;
+    }
+    .moment-card p {
+      position: relative;
+      z-index: 1;
+      max-width: 240px;
+      margin: 0;
+      color: #76666a;
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .moment-art {
+      position: absolute;
+      right: -14px;
+      bottom: -34px;
+      width: 190px;
+      height: 190px;
+      color: rgba(156, 104, 70, .29);
+    }
+    .moment-card:nth-child(2) .moment-art { color: rgba(132, 71, 95, .25); }
+    .moment-card:nth-child(3) .moment-art { color: rgba(105, 107, 65, .29); }
+    .moment-art svg { width: 100%; height: 100%; }
+
+    .promise-section { background: var(--night); }
+    .promise-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: clamp(45px, 9vw, 120px);
+    }
+    .promise-intro .eyebrow { margin-bottom: 24px; }
+    .promise-intro h2 { max-width: 500px; }
+    .promise-intro p {
+      max-width: 420px;
+      margin: 25px 0 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    .promise-list { border-top: 1px solid var(--line); }
+    .promise {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .promise-index { color: var(--gold); font-family: var(--serif); font-size: 14px; font-style: italic; }
+    .promise h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .promise p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .letter-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(166, 84, 99, .24), transparent 54%),
+        #211321;
+      text-align: center;
+    }
+    .letter-section::before, .letter-section::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(85vw, 700px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(242, 199, 124, .1);
+      border-radius: 50%;
+      content: "";
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .letter-section::after { width: min(70vw, 560px); }
+    .letter-inner { position: relative; z-index: 1; width: min(720px, 100%); margin: 0 auto; }
+    .letter-inner .eyebrow { margin-bottom: 23px; }
+    .letter-inner > p { margin: 20px auto 30px; color: var(--muted); font-family: var(--serif); font-size: 18px; line-height: 1.7; }
+    .letter-paper {
+      display: none;
+      max-width: 570px;
+      margin: 38px auto 0;
+      padding: clamp(28px, 6vw, 52px);
+      background: #f3e8d8;
+      color: #352329;
+      text-align: left;
+      animation: rise-in .7s both;
+    }
+    .letter-paper.is-open { display: block; }
+    .letter-paper p { margin: 0 0 16px; font-family: var(--serif); font-size: 17px; line-height: 1.8; }
+    .letter-paper .signoff { margin-top: 26px; color: #8c594d; font-size: 21px; font-style: italic; }
+    .wish-button { margin-top: 15px; }
+    .wish-message {
+      min-height: 30px;
+      margin: 22px 0 0;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 25px 7vw;
+      border-top: 1px solid var(--line);
+      color: rgba(255, 243, 223, .55);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    footer .heart { color: var(--rose); font-size: 14px; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s, transform .8s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 760px) {
+      .hero { min-height: max(680px, 100svh); }
+      .hero-content { padding-block: 120px 100px; }
+      .scroll-cue { display: none; }
+      .moment-grid { grid-template-columns: 1fr; }
+      .moment-card { min-height: 275px; }
+      .moment-card h3 { margin-top: 30px; }
+      .promise-layout { grid-template-columns: 1fr; }
+      .promise-intro h2 { max-width: 520px; }
+      .section-heading { margin-bottom: 45px; }
+    }
+    @media (max-width: 430px) {
+      .topbar { padding-top: 20px; }
+      .top-note { font-size: 8px; }
+      .countdown { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+      .time-unit:nth-child(2) { border-right: 0; }
+      .time-unit:nth-child(3) { padding-top: 20px; }
+      .time-unit:nth-child(4) { padding-top: 20px; }
+      .hero-actions { flex-direction: column; }
+      .button { width: min(280px, 100%); }
+      footer { justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="For my forever, home"><span class="brand-mark">✳</span><span>A little love letter</span></a>
+    <span class="top-note">Made for my favorite person</span>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="eyebrow">To my wife, my always</span>
+        <h1 id="hero-title"><span>A new year.</span><span class="second-line">A deeper us.</span></h1>
+        <p class="hero-copy">Here’s to every little moment that brought us here — and all the beautiful ones still waiting for us.</p>
+        <div class="hero-actions">
+          <a class="button" href="#letter">Read your letter <span aria-hidden="true">↗</span></a>
+          <button class="button button-outline" id="celebrate" type="button">Make it sparkle <span aria-hidden="true">✦</span></button>
+        </div>
+      </div>
+      <span class="hero-year">TWENTY TWENTY-SEVEN</span>
+      <a class="scroll-cue" href="#countdown">Scroll to our next chapter ↓</a>
+    </section>
+
+    <section class="section countdown-section" id="countdown" aria-labelledby="countdown-title">
+      <div class="section-inner reveal">
+        <div class="section-heading">
+          <span class="eyebrow">The next little adventure</span>
+          <h2 id="countdown-title">A whole new year<br>to love you in.</h2>
+        </div>
+        <div class="countdown" aria-label="Countdown to the new year">
+          <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">Days</span></div>
+          <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">Hours</span></div>
+          <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">Minutes</span></div>
+          <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">Seconds</span></div>
+        </div>
+        <p class="countdown-note" id="countdown-note">Counting down to our next chapter.</p>
+      </div>
+    </section>
+
+    <section class="section moments" id="moments" aria-labelledby="moments-title">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">The little things are the big things</span>
+          <h2 id="moments-title">My favorite place<br>is right beside you.</h2>
+          <p>Not just the grand adventures. The ordinary, lovely, perfectly-us moments are the ones I keep closest.</p>
+        </div>
+        <div class="moment-grid">
+          <article class="moment-card reveal">
+            <span class="moment-number">No. 01</span>
+            <h3>The quiet kind of magic</h3>
+            <p>Slow mornings, shared coffee, and not needing to say a thing.</p>
+            <div class="moment-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none"><path d="M56 96h89l-8 62H64l-8-62Z" stroke="currentColor" stroke-width="2"/><path d="M145 107h10a20 20 0 0 1 0 40h-13M72 85c-14-17 11-21 0-40m32 40c-14-17 11-21 0-40m31 40c-14-17 11-21 0-40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M48 164h110" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </article>
+          <article class="moment-card reveal">
+            <span class="moment-number">No. 02</span>
+            <h3>Anywhere, as long as it’s us</h3>
+            <p>New roads, wrong turns, big laughs — every journey is better together.</p>
+            <div class="moment-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none"><path d="M25 154c28-43 36-79 70-79 23 0 26 37 51 37 13 0 22-12 30-25" stroke="currentColor" stroke-width="2"/><path d="m160 82 18 2-1 18M45 145l11 9-16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="97" cy="75" r="5" fill="currentColor"/><path d="M97 30v17m-22-9 13 12m32-12-13 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </article>
+          <article class="moment-card reveal">
+            <span class="moment-number">No. 03</span>
+            <h3>All the in-between</h3>
+            <p>The silly jokes, the check-ins, the hand reaching for mine.</p>
+            <div class="moment-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none"><path d="M99 155S38 118 38 76c0-19 13-32 31-32 14 0 24 8 30 20 7-12 17-20 32-20 18 0 31 13 31 32 0 42-63 79-63 79Z" stroke="currentColor" stroke-width="2"/><path d="M76 90c5-7 11-10 19-10m21 0c8 0 14 3 19 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section promise-section" id="promises" aria-labelledby="promise-title">
+      <div class="section-inner promise-layout">
+        <div class="promise-intro reveal">
+          <span class="eyebrow">A few things I’ll keep choosing</span>
+          <h2 id="promise-title">My resolutions<br>are really just<br>more of us.</h2>
+          <p>No grand list needed. Just a few promises from my heart to yours, for this year and every one after.</p>
+        </div>
+        <div class="promise-list reveal">
+          <article class="promise"><span class="promise-index">01</span><div><h3>Keep making you laugh</h3><p>Especially when you’re trying very hard to be serious.</p></div></article>
+          <article class="promise"><span class="promise-index">02</span><div><h3>Make room for the little dates</h3><p>More walks, more slow dinners, more “just because” moments.</p></div></article>
+          <article class="promise"><span class="promise-index">03</span><div><h3>Be your soft place to land</h3><p>On the easy days, the hard ones, and every day between.</p></div></article>
+          <article class="promise"><span class="promise-index">04</span><div><h3>Fall for you all over again</h3><p>That one doesn’t need a new-year resolution. It just happens.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section letter-section" id="letter" aria-labelledby="letter-title">
+      <div class="letter-inner reveal">
+        <span class="eyebrow">Just for you</span>
+        <h2 id="letter-title">One last thing<br>(the important thing).</h2>
+        <p>Before the year turns, there’s something I want you to carry with you into every tomorrow.</p>
+        <button class="button" id="open-letter" type="button" aria-expanded="false" aria-controls="love-letter">Open your letter <span aria-hidden="true">♡</span></button>
+        <div class="letter-paper" id="love-letter" aria-live="polite">
+          <p>My dearest,</p>
+          <p>Of all the things this year gave me, you are still my favorite. Thank you for making a home feel like a person, for finding joy in the everyday, and for being the one I want beside me for every new beginning.</p>
+          <p>May this year bring you the gentleness you give everyone else, the adventures you dream about, and a thousand reminders of how deeply you are loved. Whatever comes, we’ll meet it together — hand in hand, heart to heart.</p>
+          <p>Here’s to our next chapter. I already know it’s going to be my favorite one yet.</p>
+          <p class="signoff">All my love, always ♡</p>
+        </div>
+        <div>
+          <button class="button button-outline wish-button" id="make-wish" type="button">Make a wish together <span aria-hidden="true">✧</span></button>
+          <p class="wish-message" id="wish-message" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Made with all my love <span class="heart" aria-label="love">♥</span></span>
+    <span>Here’s to us · 2027</span>
+    <a href="#home">Back to the beginning ↑</a>
+  </footer>
+  <script>
+    (() => {
+      const year = 2027;
+      const target = new Date(year, 0, 1, 0, 0, 0).getTime();
+      const pad = (value, length = 2) => String(value).padStart(length, "0");
+      const tick = () => {
+        const remaining = Math.max(0, target - Date.now());
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+        document.querySelector("#days").textContent = pad(days, 3);
+        document.querySelector("#hours").textContent = pad(hours);
+        document.querySelector("#minutes").textContent = pad(minutes);
+        document.querySelector("#seconds").textContent = pad(seconds);
+        if (remaining === 0) {
+          document.querySelector("#countdown-note").textContent = "The new year is here — let’s make it ours.";
+          document.querySelector(".hero-year").textContent = "HAPPY NEW YEAR";
+        }
+      };
+      tick();
+      window.setInterval(tick, 1000);
+
+      const letterButton = document.querySelector("#open-letter");
+      const letter = document.querySelector("#love-letter");
+      letterButton.addEventListener("click", () => {
+        const isOpen = letter.classList.toggle("is-open");
+        letterButton.setAttribute("aria-expanded", String(isOpen));
+        letterButton.innerHTML = isOpen ? "Keep this close <span aria-hidden=\"true\">♡</span>" : "Open your letter <span aria-hidden=\"true\">♡</span>";
+      });
+
+      const wishes = [
+        "A year full of tiny joys, big dreams, and us.",
+        "May every day bring us a little closer to our dreams.",
+        "More laughter, more adventures, more hand-in-hand.",
+        "A thousand beautiful ordinary days together.",
+        "Whatever the year brings, we’ll make it wonderful."
+      ];
+      let wishIndex = -1;
+      document.querySelector("#make-wish").addEventListener("click", () => {
+        wishIndex = (wishIndex + 1) % wishes.length;
+        document.querySelector("#wish-message").textContent = wishes[wishIndex];
+        burst(window.innerWidth / 2, window.innerHeight * .72, 75);
+      });
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+
+      const canvas = document.querySelector("#fireworks");
+      const context = canvas.getContext("2d");
+      const colors = ["#f2c77c", "#ee9eaa", "#f7e7c5", "#d98a9c", "#ffe4a8"];
+      const particles = [];
+      let width = 0;
+      let height = 0;
+      let pixelRatio = 1;
+      let lastAutoBurst = 0;
+      const resize = () => {
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = width * pixelRatio;
+        canvas.height = height * pixelRatio;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      };
+      const burst = (x, y, amount = 55) => {
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let index = 0; index < amount; index++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1 + Math.random() * 4.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            radius: .8 + Math.random() * 1.8,
+            decay: .008 + Math.random() * .012,
+            color
+          });
+        }
+      };
+      const animate = (time) => {
+        context.clearRect(0, 0, width, height);
+        if (time - lastAutoBurst > 1700) {
+          burst(width * (.17 + Math.random() * .66), height * (.15 + Math.random() * .43), 38);
+          lastAutoBurst = time;
+        }
+        for (let index = particles.length - 1; index >= 0; index--) {
+          const particle = particles[index];
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.vy += .025;
+          particle.alpha -= particle.decay;
+          if (particle.alpha <= 0) {
+            particles.splice(index, 1);
+            continue;
+          }
+          context.globalAlpha = particle.alpha;
+          context.fillStyle = particle.color;
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.globalAlpha = 1;
+        window.requestAnimationFrame(animate);
+      };
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      window.requestAnimationFrame(animate);
+      document.querySelector("#celebrate").addEventListener("click", () => {
+        burst(width * (.3 + Math.random() * .4), height * (.24 + Math.random() * .32), 110);
+      });
+      canvas.addEventListener("pointerdown", (event) => {
+        const bounds = canvas.getBoundingClientRect();
+        burst(event.clientX - bounds.left, event.clientY - bounds.top, 65);
+      });
+    })();
+  </script>
+</body>
+</html>
